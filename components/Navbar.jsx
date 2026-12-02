@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import ContactButton from "@/components/ContactButton";
 
@@ -14,6 +16,10 @@ const links = [
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  // Fuera de la home no hay secciones a las que hacer scroll: los anchors
+  // tienen que navegar a la home primero.
+  const isHome = pathname === "/";
 
   const handleClick = (href) => {
     setOpen(false);
@@ -21,36 +27,56 @@ export default function Navbar() {
     if (el) el.scrollIntoView({ behavior: "smooth" });
   };
 
+  const navLinkProps = (href) =>
+    isHome
+      ? {
+          href,
+          onClick: (e) => {
+            e.preventDefault();
+            handleClick(href);
+          },
+        }
+      : { href: `/${href}`, onClick: () => setOpen(false) };
+
   return (
     <nav className="fixed top-0 z-50 w-full border-b border-white/10 bg-primary">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <a
-          href="#hero"
-          onClick={(e) => {
-            e.preventDefault();
-            const el = document.querySelector("#hero");
-            if (el) el.scrollIntoView({ behavior: "smooth" });
-          }}
-        >
-          <Image
-            src="/logo_mostaza.svg"
-            alt="Mostaza Studio"
-            width={160}
-            height={40}
-            className="h-14 w-auto"
-            priority
-          />
-        </a>
+        {isHome ? (
+          <a
+            href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              const el = document.querySelector("#hero");
+              if (el) el.scrollIntoView({ behavior: "smooth" });
+            }}
+          >
+            <Image
+              src="/logo_mostaza.svg"
+              alt="Mostaza Studio"
+              width={160}
+              height={40}
+              className="h-14 w-auto"
+              priority
+            />
+          </a>
+        ) : (
+          <Link href="/">
+            <Image
+              src="/logo_mostaza.svg"
+              alt="Mostaza Studio"
+              width={160}
+              height={40}
+              className="h-14 w-auto"
+              priority
+            />
+          </Link>
+        )}
 
         <div className="hidden items-center gap-8 md:flex">
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
-              onClick={(e) => {
-                e.preventDefault();
-                handleClick(link.href);
-              }}
+              {...navLinkProps(link.href)}
               className="text-sm font-medium text-white/70 transition-colors hover:text-white"
             >
               {link.label}
@@ -74,11 +100,7 @@ export default function Navbar() {
             {links.map((link) => (
               <a
                 key={link.href}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleClick(link.href);
-                }}
+                {...navLinkProps(link.href)}
                 className="text-sm font-medium text-white/70 transition-colors hover:text-white"
               >
                 {link.label}

@@ -9,9 +9,15 @@ const openSans = Open_Sans({
 });
 
 export const metadata = {
-  title: "Mostaza Studio | Growth & Marketing Digital",
+  metadataBase: new URL("https://www.mostaza.com.co"),
+  title: {
+    default: "Mostaza Studio | Growth & Marketing Digital",
+    template: "%s | Mostaza Studio",
+  },
   description:
     "Crece tu negocio con el medio digital. Consultoría en marketing y growth digital, analítica, capacitación y más.",
+  alternates: { canonical: "/" },
+  robots: { index: true, follow: true },
 };
 
 export default function RootLayout({ children }) {

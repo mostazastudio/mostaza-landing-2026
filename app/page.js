@@ -5,6 +5,7 @@ import Philosophy from "@/components/Philosophy";
 import Methodology from "@/components/Methodology";
 import Stats from "@/components/Stats";
 import CallToAction from "@/components/CallToAction";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
         <Stats />
         <CallToAction />
       </main>
+      <Footer />
     </>
   );
 }
